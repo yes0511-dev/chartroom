@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>나의 차트룸</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* 나의 차트룸 — 트레이딩뷰 무료 위젯(시세·차트·지표·그리기)을 내 화면 구성으로 묶은 사이트
+   차트 안쪽은 트레이딩뷰가 그려요. 바깥(관심종목·레이아웃·메모)은 내가 고치고 늘리는 부분이에요.
+   새 기능은 아래 <script>의 "내 기능" 구역에 붙이면 돼요. */
+:root{--bg:#0e1013;--panel:#16191e;--line:#262b33;--ink:#e8eaed;--mute:#8b929c;--acc:#3d8bfd;--up:#26a69a;--dn:#ef5350}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans KR",system-ui,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+header h1{font-size:18px;font-weight:800;margin:0;letter-spacing:-.3px}
+header .sp{flex:1}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:none;border:0;padding:8px 12px;min-height:40px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--acc);color:#fff}
+#tape{height:46px;border-bottom:1px solid var(--line)}
+main{flex:1;display:grid;grid-template-columns:230px minmax(0,1fr) 300px;min-height:0}
+aside{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+aside.r{border-right:0;border-left:1px solid var(--line)}
+.h{font-size:13px;color:var(--mute);padding:10px 12px 6px;display:flex;justify-content:space-between;align-items:center}
+#wl{list-style:none;margin:0;padding:0 6px;overflow:auto;flex:1}
+#wl li{display:flex;align-items:center;border-radius:6px}
+#wl li button.s{flex:1;text-align:left;background:none;border:0;padding:9px 8px;min-height:44px;display:flex;flex-direction:column;line-height:1.25}
+#wl li button.s b{font-size:15px}
+#wl li button.s small{color:var(--mute);font-size:13px}
+#wl li[aria-current=true]{background:#1f2a3d}
+#wl li button.x{background:none;border:0;color:var(--mute);width:36px;height:36px;font-size:18px;opacity:.5}
+#wl li:hover button.x{opacity:1}
+form.add{display:flex;gap:6px;padding:8px 10px 12px;border-top:1px solid var(--line)}
+form.add input{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;font-size:16px}
+form.add button,.btn{background:var(--acc);border:0;border-radius:6px;padding:8px 12px;color:#fff;min-height:40px}
+#grid{display:grid;gap:4px;padding:4px;min-height:0}
+#grid[data-n="1"]{grid-template:1fr/1fr}
+#grid[data-n="2"]{grid-template:1fr/1fr 1fr}
+#grid[data-n="4"]{grid-template:1fr 1fr/1fr 1fr}
+.cell{position:relative;border:2px solid transparent;border-radius:6px;overflow:hidden;background:var(--panel);min-height:300px;display:flex;flex-direction:column}
+.cell.on{border-color:var(--acc)}
+.cell .ch{background:none;border:0;border-bottom:1px solid var(--line);color:var(--mute);text-align:left;padding:6px 10px;font-size:13px;min-height:32px}
+.cell.on .ch{color:var(--ink)}
+.cell .cb{flex:1;min-height:0}
+.cell .tradingview-widget-container{flex:1;height:100%}
+.cell .tradingview-widget-container__widget{height:calc(100% - 22px)}
+.tradingview-widget-copyright{font-size:12px;color:var(--mute);padding:2px 8px;height:22px}
+.tradingview-widget-copyright a{color:var(--acc);text-decoration:none}
+#ta{height:430px;padding:0 6px}
+#memo{margin:0 10px;flex:1;min-height:140px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:16px;resize:none}
+.foot{font-size:12px;color:var(--mute);padding:8px 12px 12px}
+@media(max-width:1100px){main{grid-template-columns:200px minmax(0,1fr)}aside.r{display:none}}
+@media(max-width:700px){
+  main{display:flex;flex-direction:column}
+  aside{border:0;border-bottom:1px solid var(--line)}
+  aside .h,form.add{display:none}
+  #wl{display:flex;overflow-x:auto;padding:6px;gap:4px;flex:none}
+  #wl li{flex:none}#wl li button.x{display:none}
+  #wl li button.s{padding:6px 10px}
+  #grid{flex:1}#grid[data-n]{grid-template:1fr/1fr}
+  .cell{min-height:calc(100svh - 190px)}.cell:not(:first-child){display:none}
+  #lay{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>나의 차트룸</h1>
+  <span class="sp"></span>
+  <div class="seg" id="lay" role="group" aria-label="차트 개수">
+    <button data-n="1">1개</button><button data-n="2">2개</button><button data-n="4">4개</button>
+  </div>
+</header>
+<div id="tape"></div>
+<main>
+  <aside>
+    <div class="h"><span>관심종목</span><span id="cnt"></span></div>
+    <ul id="wl"></ul>
+    <form class="add" id="addF"><input id="addI" placeholder="티커 (예: NASDAQ:COIN)" autocomplete="off" aria-label="종목 추가"><button>추가</button></form>
+  </aside>
+  <section id="grid" data-n="1"></section>
+  <aside class="r">
+    <div class="h"><span id="taH">기술적 분석 요약</span></div>
+    <div id="ta"></div>
+    <div class="h"><span>종목 메모 (영상 준비용)</span><span id="memoS"></span></div>
+    <textarea id="memo" placeholder="이 종목에 대해 영상에서 말할 내용을 적어 두세요. 이 기기에 자동 저장돼요."></textarea>
+    <div class="foot">차트 안에서 그린 선은 새로고침하면 사라져요. 그린 차트는 차트 상단의 카메라 버튼으로 이미지 저장할 수 있어요.</div>
+  </aside>
+</main>
+<script>
+{
+/* ── 기본 설정 ── */
+const DEF_WL = [
+  ['NASDAQ:NVDA','엔비디아'],['NASDAQ:MSFT','마이크로소프트'],['NASDAQ:GOOGL','알파벳'],['NASDAQ:AMZN','아마존'],['NASDAQ:META','메타'],
+  ['NYSE:TSM','TSMC'],['NASDAQ:AVGO','브로드컴'],['NASDAQ:AMD','AMD'],['NASDAQ:PLTR','팔란티어'],['NASDAQ:CRWD','크라우드스트라이크'],
+  ['NYSE:U','유니티 소프트웨어'],['NYSE:S','센티넬원'],['NASDAQ:GTLB','깃랩'],['NYSE:PATH','유아이패스'],['NASDAQ:SOUN','사운드하운드 AI'],
+  ['NYSE:IONQ','아이온큐'],['NASDAQ:AAPL','애플'],['NASDAQ:TSLA','테슬라'],['NYSE:ADM','ADM (식량)'],['NYSE:DE','디어 (농기계)'],['NASDAQ:QQQ','나스닥100 ETF']
+];
+const TV = 'https://s3.tradingview.com/external-embedding/embed-widget-';
+const $ = id => document.getElementById(id);
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let wl = store.get('cr.wl', DEF_WL);
+let st = Object.assign({n:1, act:0, syms:['NYSE:IONQ','NASDAQ:NVDA','NASDAQ:QQQ','NASDAQ:TSLA']}, store.get('cr.st', {}));
+const save = () => { store.set('cr.wl', wl); store.set('cr.st', st); };
+const nameOf = s => (wl.find(w => w[0] === s) || [s, ''])[1];
+const tick = s => s.split(':').pop();
+
+/* ── 트레이딩뷰 위젯 붙이기 (출처 표시 필수) ── */
+function widget(el, kind, cfg, label) {
+  el.innerHTML = '';
+  const box = document.createElement('div'); box.className = 'tradingview-widget-container'; box.style.height = '100%';
+  const w = document.createElement('div'); w.className = 'tradingview-widget-container__widget';
+  const cp = document.createElement('div'); cp.className = 'tradingview-widget-copyright';
+  const a = document.createElement('a'); a.href = 'https://www.tradingview.com/'; a.rel = 'noopener nofollow'; a.target = '_blank'; a.textContent = label || 'TradingView';
+  cp.append(a, document.createTextNode(' 제공 차트'));
+  const sc = document.createElement('script'); sc.src = TV + kind + '.js'; sc.async = true; sc.textContent = JSON.stringify(cfg);
+  box.append(w, cp, sc); el.appendChild(box);
+}
+function chart(el, sym) {
+  widget(el, 'advanced-chart', {
+    autosize: true, symbol: sym, interval: 'D', timezone: 'Asia/Seoul', theme: 'dark', style: '1', locale: 'kr',
+    backgroundColor: '#16191e', gridColor: 'rgba(255,255,255,0.05)',
+    withdateranges: true, hide_side_toolbar: false, allow_symbol_change: true, save_image: true, details: false, calendar: false,
+    studies: ['MASimple@tv-basicstudies', 'RSI@tv-basicstudies', 'MACD@tv-basicstudies'],
+    support_host: 'https://www.tradingview.com'
+  }, tick(sym) + ' 차트 · TradingView');
+}
+function tape() {
+  widget($('tape'), 'ticker-tape', {
+    symbols: wl.slice(0, 20).map(([s, n]) => ({proName: s, title: n || tick(s)})),
+    showSymbolLogo: true, isTransparent: true, displayMode: 'adaptive', colorTheme: 'dark', locale: 'kr'
+  });
+}
+function ta(sym) {
+  $('taH').textContent = `기술적 분석 요약 · ${tick(sym)}`;
+  widget($('ta'), 'technical-analysis', {
+    interval: '1D', width: '100%', height: '100%', isTransparent: true, symbol: sym,
+    showIntervalTabs: true, displayMode: 'single', locale: 'kr', colorTheme: 'dark'
+  });
+}
+
+/* ── 화면 그리기 ── */
+function renderWl() {
+  const cur = st.syms[st.act];
+  $('wl').innerHTML = '';
+  wl.forEach(([s, n], i) => {
+    const li = document.createElement('li'); li.setAttribute('aria-current', s === cur);
+    const b = document.createElement('button'); b.className = 's'; b.type = 'button';
+    const bb = document.createElement('b'); bb.textContent = tick(s); const sm = document.createElement('small'); sm.textContent = n || s;
+    b.append(bb, sm); b.addEventListener('click', () => pick(s));
+    const x = document.createElement('button'); x.className = 'x'; x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', tick(s) + ' 삭제');
+    x.addEventListener('click', () => { wl.splice(i, 1); save(); renderWl(); tape(); });
+    li.append(b, x); $('wl').appendChild(li);
+  });
+  $('cnt').textContent = wl.length + '개';
+}
+function renderGrid() {
+  const g = $('grid'); g.dataset.n = st.n; g.innerHTML = '';
+  if (st.act >= st.n) st.act = 0;
+  for (let i = 0; i < st.n; i++) {
+    const c = document.createElement('div'); c.className = 'cell' + (i === st.act ? ' on' : ''); c.dataset.i = i;
+    const hd = document.createElement('button'); hd.type = 'button'; hd.className = 'ch'; hd.hidden = st.n === 1;
+    hd.addEventListener('click', () => { st.act = i; save(); mark(); });
+    const body = document.createElement('div'); body.className = 'cb';
+    c.append(hd, body); g.appendChild(c); chart(body, st.syms[i]);
+  }
+  document.querySelectorAll('#lay button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === st.n));
+}
+function mark() {
+  document.querySelectorAll('.cell').forEach((c, i) => { c.classList.toggle('on', i === st.act); const h = c.querySelector('.ch'); h.textContent = `차트 ${i + 1} · ${tick(st.syms[i])}${i === st.act ? ' · 선택됨 (관심종목을 누르면 여기로 바뀌어요)' : ' · 눌러서 선택'}`; });
+  renderWl(); side();
+}
+function pick(s) {
+  st.syms[st.act] = s; save();
+  const c = document.querySelector(`.cell[data-i="${st.act}"] .cb`); if (c) chart(c, s);
+  renderWl(); side();
+}
+function side() {
+  const s = st.syms[st.act];
+  if (getComputedStyle(document.querySelector('aside.r')).display !== 'none') ta(s);
+  $('memo').value = store.get('cr.memo.' + s, '');
+  $('memoS').textContent = nameOf(s) || tick(s);
+}
+
+/* ── 이벤트 ── */
+$('lay').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.n = +b.dataset.n; save(); renderGrid(); mark(); });
+$('addF').addEventListener('submit', e => {
+  e.preventDefault();
+  let v = $('addI').value.trim().toUpperCase().replace(/[^A-Z0-9:.!_-]/g, ''); if (!v) return;
+  if (!v.includes(':')) v = 'NASDAQ:' + v;
+  if (!wl.some(w => w[0] === v)) wl.push([v, '']);
+  $('addI').value = ''; save(); renderWl(); tape(); pick(v);
+});
+let mt = 0;
+$('memo').addEventListener('input', () => {
+  clearTimeout(mt); mt = setTimeout(() => { store.set('cr.memo.' + st.syms[st.act], $('memo').value); $('memoS').textContent = '저장됨'; setTimeout(() => { $('memoS').textContent = nameOf(st.syms[st.act]) || tick(st.syms[st.act]); }, 900); }, 400);
+});
+
+/* ── 내 기능 ──
+   여기에 새 기능을 붙이면 돼요. 현재 선택 종목: st.syms[st.act]  /  관심종목 목록: wl */
+
+tape(); renderGrid(); mark();
+}
+</script>
+</body>
+</html>
