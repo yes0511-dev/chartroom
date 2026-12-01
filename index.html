@@ -167,6 +167,9 @@ details.bs p{margin:0 0 10px;max-width:70ch}
 .how b{color:var(--ink)}
 #brief .one,#lsRead .one{font-size:18px;line-height:1.5;margin:6px 0 12px;max-width:60ch}
 #brief .ctx{font-size:14px;color:var(--mute);margin:0 0 10px;max-width:75ch}
+details.stg{border-top:1px solid var(--line)}details.stg:first-child{border-top:0}
+details.stg summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px;padding:10px 2px;min-height:44px;font-weight:700;font-size:14px}
+details.stg summary span{font-weight:400;color:var(--mute);white-space:nowrap}details.stg summary span.ok{color:var(--up)}
 ul.ll{list-style:none;margin:0;padding:0}
 ul.ll button{width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:8px;min-height:44px;display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:start}
 ul.ll button[aria-current=true]{background:#1c2536}
@@ -245,6 +248,7 @@ ul.dd li b.d{color:var(--warn);white-space:nowrap}
         <h2>처음이라면 이 순서로</h2><p class="sub">네 단계를 한 번씩 해 보면 사이트 쓰는 법이 손에 익어요. 다 끝내면 이 카드는 사라져요.</p>
         <ol class="onb"><li id="ob1"><a href="#study"><b>첫 강의 읽고 문제 풀기</b><br><span class="note">공부 탭의 1단계 첫 강의부터</span></a></li><li id="ob2"><a href="#company"><b>한 종목의 점검표와 투자 논리 쓰기</b><br><span class="note">기업 분석 탭에서 가장 잘 아는 회사부터</span></a></li><li id="ob3"><a href="#portfolio"><b>목표 비중과 한 달 예산 정하기</b><br><span class="note">포트폴리오 탭의 분할매수 계획</span></a></li><li id="ob4"><a href="#portfolio"><b>첫 거래 기록하기</b><br><span class="note">이미 가진 주식이 있으면 그것부터 넣어요</span></a></li></ol>
       </div>
+      <div class="card full"><h2>오늘의 공부 <a href="#study">공부 탭 →</a></h2><div id="hNext" class="row" style="margin:4px 0 10px"></div><h3 style="margin-top:4px">복습 문제 <span class="note" id="rvN" style="font-weight:400"></span></h3><p class="sub">맞힌 문제는 점점 긴 간격(1일 → 3일 → 1주 → 3주…)으로 다시 나와요. 틀리면 다음 날 다시 나와요. 잊을 때쯤 다시 떠올리는 것이 가장 오래 남는 공부법이에요.</p><div id="hRv"></div></div>
       <div class="card c2"><h2>다가오는 내 종목 실적</h2><p class="sub">실적 발표일은 기업 분석 탭에서 종목마다 직접 넣어요.</p><ul class="dd" id="hEarn"></ul></div>
       <div class="card c4"><h2>내 자산 추이</h2><p class="sub">포트폴리오를 볼 때마다 그날의 평가금액이 하루 한 점씩 기록돼요.</p><div id="hTrend"></div></div>
       <div class="card c2">
@@ -403,6 +407,7 @@ ul.dd li b.d{color:var(--warn);white-space:nowrap}
         <h2>강의 목록 <span class="note" id="rmP"></span></h2>
         <div class="bar"><i id="rmBar" style="width:0"></i></div>
         <p class="sub">위에서부터 차례로 읽으면 돼요. 확인 문제를 다 맞히면 완료로 표시돼요.</p>
+        <input id="lsQ" type="search" placeholder="강의 검색 (예: 듀레이션, 희석, 베타)" aria-label="강의 검색" style="margin-bottom:8px">
         <div id="rm"></div>
       </div>
       <div class="card c4" id="lsRead"></div>
@@ -491,7 +496,38 @@ const GLOSS = [
   ['ETF','여러 종목을 묶어 주식처럼 거래하는 펀드. QQQ는 나스닥100, SMH는 반도체 묶음이에요.'],
   ['기준금리','연준이 정하는 금리. 오르면 먼 미래 이익의 현재 가치가 줄어 성장주에 불리해요.'],
   ['CPI / PCE','물가 지표. 높게 나오면 금리 인하가 늦어질 수 있어 시장이 민감하게 반응해요.'],
-  ['어닝 시즌','분기 실적 발표가 몰리는 시기(1·4·7·10월 중순부터 약 한 달)예요.']];
+  ['어닝 시즌','분기 실적 발표가 몰리는 시기(1·4·7·10월 중순부터 약 한 달)예요.'],
+  ['베타','시장이 1% 움직일 때 그 주식이 평균적으로 몇 % 움직이는지. 1보다 크면 시장보다 크게 흔들려요.'],
+  ['알파','위험에 맞는 기대수익률을 넘어선 초과 수익. 요인 노출로 설명되면 알파가 아니에요.'],
+  ['샤프 비율','위험 한 단위당 초과수익. (수익률 − 무위험 수익률) ÷ 변동성.'],
+  ['변동성 (표준편차)','수익률이 평균에서 흩어지는 정도. 재무학에서 위험을 재는 기본 척도예요.'],
+  ['상관계수','두 자산이 같이 움직이는 정도(−1~1). 낮을수록 섞었을 때 위험이 많이 줄어요.'],
+  ['체계적 위험','시장 전체를 흔드는 위험. 분산으로 없앨 수 없고, 그래서 보상(위험 프리미엄)이 따라요.'],
+  ['CAPM','기대수익률 = 무위험 수익률 + 베타 × 시장 위험 프리미엄이라는 모형. 할인율의 출발점이에요.'],
+  ['WACC (가중평균자본비용)','주주와 채권자가 요구하는 수익률을 비중대로 평균한 값. 기업 현금흐름의 할인율이에요.'],
+  ['DCF (현금흐름 할인법)','미래 잉여현금흐름을 할인율로 깎아 더한 값으로 가치를 구하는 방법이에요.'],
+  ['잔존가치','DCF에서 추정 기간 이후의 모든 현금흐름을 한 덩어리로 계산한 값. 성장주 가치의 대부분을 차지해요.'],
+  ['ROE / ROIC','자기자본 / 투하자본 대비 이익. ROIC가 자본비용보다 높아야 성장이 가치를 만들어요.'],
+  ['듀폰 분석','ROE를 이익률 × 자산회전율 × 레버리지로 쪼개 보는 방법이에요.'],
+  ['발생액','순이익 − 영업현금흐름. 현금으로 뒷받침되지 않은 이익이라, 크면 이익의 질을 의심해요.'],
+  ['선수수익 (이연수익)','돈은 받았지만 아직 서비스를 제공하지 않아 매출로 잡지 않은 금액. 구독 회사의 앞날 매출이에요.'],
+  ['듀레이션','금리 변화에 대한 가격 민감도. 현금흐름이 먼 미래에 몰릴수록 길어요. 성장주는 듀레이션이 긴 자산이에요.'],
+  ['기하평균 수익률','여러 기간의 실제 복리 성장률. 장기 성과는 산술평균이 아니라 이것이 정해요.'],
+  ['변동성 끌림','변동성이 클수록 복리 성장률이 산술평균보다 낮아지는 효과. 대략 분산의 절반만큼이에요.'],
+  ['켈리 기준','장기 성장률을 최대로 하는 베팅 비율. 실전에서는 이 값의 절반 이하를 상한으로 써요.'],
+  ['팩터 (요인)','여러 주식의 수익률을 함께 움직이는 공통 요인. 시장, 규모, 가치, 모멘텀, 수익성 등이에요.'],
+  ['효율적 시장 가설','공개된 정보는 이미 가격에 반영돼 있어 그것으로 초과 수익을 내기 어렵다는 가설이에요.'],
+  ['처분 효과','오른 주식은 빨리 팔고 내린 주식은 오래 들고 있는 행동 편향이에요.'],
+  ['기저율','비슷한 사례들의 평균적인 결과. 추정은 여기서 출발해 조정하는 것이 안전해요.'],
+  ['안전마진','추정한 가치보다 충분히 싸게 사서 판단 오류를 흡수하는 여유예요.'],
+  ['실물옵션','지금은 이익이 없어도 미래에 큰 사업을 할 수 있는 권리의 가치. 적자 초기 기업 가치의 큰 부분이에요.'],
+  ['스프레드 (호가 차이)','매도 호가와 매수 호가의 차이. 사고팔 때마다 치르는 보이지 않는 비용이에요.'],
+  ['지정가 주문','내가 정한 가격 이하(매수)·이상(매도)에서만 체결되는 주문. 장기 투자자의 기본이에요.'],
+  ['생존 편향','살아남은 것만 보고 분석해 성과가 실제보다 좋아 보이는 오류예요.'],
+  ['과최적화','규칙을 과거 자료에 지나치게 맞춰 미래에는 통하지 않게 되는 것. 백테스트의 가장 흔한 함정이에요.'],
+  ['팹리스 / 파운드리','설계만 하는 반도체 회사 / 남의 칩을 대신 만들어 주는 회사. 엔비디아 / TSMC가 대표예요.'],
+  ['캐즘','신기술이 초기 수용자에서 실용적인 다수로 넘어갈 때 만나는 깊은 틈이에요.'],
+  ['설비투자 (CAPEX)','공장·장비·데이터센터에 쓰는 돈. 영업현금흐름에서 이것을 빼면 잉여현금흐름이에요.']];
 const VIEWS = ['home','chart','company','screen','market','news','portfolio','study'], SYMVIEWS = ['chart','company','news'];
 const JTYPES = ['매수 이유','실적 리뷰','배운 것','실수·반성','시장 메모'];
 const TV = 'https://s3.tradingview.com/external-embedding/embed-widget-';
@@ -512,7 +548,9 @@ wl.forEach(w => { if (w[2] == null) { const d = DEF_WL.find(x => x[0] === w[0]);
 let st = Object.assign({n:1, act:0, syms:['NYSE:IONQ','NASDAQ:NVDA','NASDAQ:QQQ','NASDAQ:TSLA']}, store.get('cr.st', {}));
 let plan = Object.assign({budget: 1000, rows: {}}, store.get('cr.plan', {}));
 let log = store.get('cr.log', []), px = store.get('cr.px', {}), jr = store.get('cr.jr', []), rm = store.get('cr.rm', {}), rt = store.get('cr.rt', {});
-let er = store.get('cr.er', {}), snap = store.get('cr.snap', {}), wlFilter = '', tt = 0;
+let er = store.get('cr.er', {}), snap = store.get('cr.snap', {}), rv = store.get('cr.rv', {}), wlFilter = '', tt = 0;
+const addDays = n => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4 + n * 864e5).toISOString().slice(0, 10);
+function sched(k, ok) { const iv = ok && rv[k] ? Math.min(120, Math.round(rv[k].iv * 2.5)) : 1; rv[k] = {iv, due: addDays(iv)}; store.set('cr.rv', rv); }
 let view = 'home', gridOn = false; const drawn = {};
 const save = () => { store.set('cr.wl', wl); store.set('cr.st', st); };
 const cur = () => st.syms[st.act];
@@ -580,7 +618,7 @@ function vHome() {
     ['이번 달 매수', usd(mb, 0), pt ? `계획 ${usd(pt, 0)} 중 ${Math.round(mb / pt * 100)}%` : '매수 계획을 세워 보세요'],
     ['리서치 점수', avgScore.toFixed(1) + ' / 10', '관심종목 점검표 평균'], ['공부 진도', done + ' / ' + tot, '완료한 강의']];
   $('kpis').replaceChildren(...K.map(([a, b, c, k]) => el('div', {className: 'kpi'}, el('small', {textContent: a}), el('b', {textContent: b, className: k || ''}), el('span', {textContent: c}))));
-  routine(); homeExtra(n, cost, val);
+  routine(); homeExtra(n, cost, val); review();
   const tv = val || 1;
   $('resB').replaceChildren(...wl.map(([s, nm]) => {
     const T = thOf(s), sc = (T.c || []).filter(Boolean).length, wr = (T.why || '').trim() ? '작성함' : '비어 있음', o = P[s], tw = +(plan.rows[s] || {}).w || 0;
@@ -892,7 +930,7 @@ function lesson(L, flat, open, changed) {
     const opts = Q.a.map((t, ai) => { const b = el('button', {type: 'button', className: 'btn g', textContent: t}); b.addEventListener('click', () => {
       opts.forEach(x => x.setAttribute('aria-pressed', x === b)); const right = ai === Q.c;
       fb.textContent = right ? '맞아요. ' + Q.why : '다시 생각해 보세요. 위 본문에 답이 있어요.'; fb.style.color = right ? 'var(--up)' : 'var(--warn)';
-      if (right) { ok.add(qi); if (ok.size === L.quiz.length && !rm[L.id]) { rm[L.id] = true; store.set('cr.rm', rm); done.checked = true; changed(); toast('문제를 다 맞혔어요. 이 강의를 완료로 표시했어요.'); } } }); return b; });
+      if (right) { ok.add(qi); if (!rv[L.id + ':' + qi]) sched(L.id + ':' + qi, true); if (ok.size === L.quiz.length && !rm[L.id]) { rm[L.id] = true; store.set('cr.rm', rm); done.checked = true; changed(); toast('문제를 다 맞혔어요. 이 강의를 완료로 표시했어요.'); } } }); return b; });
     return el('div', {className: 'qz'}, el('p', null, el('b', {textContent: `문제 ${qi + 1}. `}), Q.q), el('div', {className: 'row'}, ...opts), fb);
   });
   const PD = store.get('cr.pb', {});
@@ -936,6 +974,28 @@ function lesson(L, flat, open, changed) {
   labBoxes.forEach(([id, box]) => lab(box, id));
 }
 
+/* ── 공부: 간격 복습 (대시보드) ── */
+function review() {
+  const flat = (window.LESSONS || []).flatMap(g => g.lessons), t = today(), box = $('hRv');
+  const nx = flat.find(l => !rm[l.id]), go = id => { st.lesson = id; save(); location.hash = 'study'; };
+  const b = el('button', {type: 'button', className: 'btn', textContent: nx ? `이어서 공부하기: ${nx.t}` : '모든 강의를 끝냈어요. 종합 시험 보러 가기'}); b.addEventListener('click', () => nx ? go(nx.id) : (location.hash = 'study'));
+  $('hNext').replaceChildren(b, el('span', {className: 'note', textContent: `강의 ${flat.filter(l => rm[l.id]).length} / ${flat.length} 완료`}));
+  const all = Object.keys(rv).map(k => { const [id, qi] = k.split(':'), l = flat.find(x => x.id === id), q = l && l.quiz[+qi]; return q ? {k, l, q, due: rv[k].due} : null; }).filter(Boolean);
+  const due = all.filter(x => x.due <= t).sort((a, c) => a.due.localeCompare(c.due)).slice(0, 5);
+  $('rvN').textContent = all.length ? `오늘 ${all.filter(x => x.due <= t).length}문제 · 복습 중인 문제 ${all.length}개` : '';
+  if (!due.length) { const next = all.map(x => x.due).sort()[0]; box.replaceChildren(el('p', {className: 'note', style: 'margin:0', textContent: all.length ? `오늘 복습할 문제는 없어요. 다음 복습은 ${next}이에요.` : '강의의 확인 문제를 맞히면 다음 날부터 여기에 복습 문제가 나와요.'})); return; }
+  let left = due.length;
+  box.replaceChildren(...due.map(({k, l, q}) => {
+    const fb = el('p', {className: 'note', style: 'margin:8px 0 0'}); fb.setAttribute('aria-live', 'polite');
+    const opts = q.a.map((tx, ai) => { const o = el('button', {type: 'button', className: 'btn g', textContent: tx}); o.addEventListener('click', () => {
+      opts.forEach(x => x.disabled = true); o.setAttribute('aria-pressed', true); const ok = ai === q.c; sched(k, ok);
+      fb.style.color = ok ? 'var(--up)' : 'var(--warn)'; fb.replaceChildren(ok ? `맞아요. ${q.why} 다음 복습은 ${rv[k].iv}일 뒤예요.` : `틀렸어요. 정답은 "${q.a[q.c]}". ${q.why} 내일 다시 나와요. `);
+      if (!ok) { const g = el('button', {type: 'button', className: 'btn g', textContent: `강의 다시 읽기: ${l.t}`, style: 'display:block;margin-top:6px;font-size:14px'}); g.addEventListener('click', () => go(l.id)); fb.append(g); }
+      if (--left === 0) toast('오늘의 복습을 끝냈어요.'); }); return o; });
+    return el('div', {className: 'qz'}, el('p', null, el('span', {className: 'tag', textContent: l.t}), q.q), el('div', {className: 'row'}, ...opts), fb);
+  }));
+}
+
 /* ── 공부: 종합 시험 ── */
 function exam(flat, open) {
   const H = store.get('cr.exam', []), body = $('exBody');
@@ -949,7 +1009,7 @@ function exam(flat, open) {
       const opts = q.a.map((t, ai) => { const b = el('button', {type: 'button', className: 'btn g', textContent: t}); b.addEventListener('click', () => {
         opts.forEach(x => x.disabled = true); b.setAttribute('aria-pressed', true); const ok = ai === q.c; ans++; if (ok) sc++;
         fb.style.color = ok ? 'var(--up)' : 'var(--warn)'; fb.replaceChildren(ok ? '맞아요. ' + q.why : `틀렸어요. 정답은 "${q.a[q.c]}". ${q.why} `);
-        if (!ok) { const go = el('button', {type: 'button', className: 'btn g', textContent: `강의 다시 읽기: ${l.t}`, style: 'display:block;margin-top:6px;font-size:14px'}); go.addEventListener('click', () => open(l.id, true)); fb.append(go); }
+        if (!ok) { sched(l.id + ':' + l.quiz.indexOf(q), false); const go = el('button', {type: 'button', className: 'btn g', textContent: `강의 다시 읽기: ${l.t}`, style: 'display:block;margin-top:6px;font-size:14px'}); go.addEventListener('click', () => open(l.id, true)); fb.append(go); }
         if (ans === Q.length) { H.unshift({d: today(), s: sc, n: Q.length}); store.set('cr.exam', H.slice(0, 50)); head(); res.textContent = `${Q.length}문제 가운데 ${sc}문제를 맞혔어요.` + (sc >= 8 ? ' 잘하고 있어요.' : ' 틀린 문제의 강의를 다시 읽어 보세요.'); start.textContent = '새로 10문제 풀기'; body.append(start); }
       }); return b; });
       return el('div', {className: 'qz'}, el('p', null, el('b', {textContent: `${qi + 1}. `}), q.q), el('div', {className: 'row'}, ...opts), fb);
@@ -962,9 +1022,14 @@ function exam(flat, open) {
 function vStudy() {
   const LS = window.LESSONS || [], flat = LS.flatMap(g => g.lessons), tot = flat.length;
   const prog = () => { const d = flat.filter(l => rm[l.id]).length; $('rmP').textContent = `${d} / ${tot} 완료`; $('rmBar').style.width = (tot ? d / tot * 100 : 0) + '%'; };
-  const list = () => $('rm').replaceChildren(...LS.map(g => el('div', {className: 'stage'}, el('h3', {textContent: g.t, style: 'margin:0 0 4px'}), el('ul', {className: 'll'}, ...g.lessons.map(l => {
-    const b = el('button', {type: 'button'}, el('span', {className: 'ck', textContent: rm[l.id] ? '✓' : '·'}), el('span', null, l.t, l.lv ? el('span', {className: 'lv', textContent: l.lv}) : null, el('small', {textContent: `${l.min}분 · 문제 ${l.quiz.length + (l.prob || []).length}개`})));
-    b.setAttribute('aria-current', l.id === st.lesson); b.addEventListener('click', () => open(l.id, true)); return el('li', null, b); })))));
+  const item = l => { const b = el('button', {type: 'button'}, el('span', {className: 'ck', textContent: rm[l.id] ? '✓' : '·'}), el('span', null, l.t, l.lv ? el('span', {className: 'lv', textContent: l.lv}) : null, el('small', {textContent: `${l.min}분 · 문제 ${l.quiz.length + (l.prob || []).length}개`})));
+    b.setAttribute('aria-current', l.id === st.lesson); b.addEventListener('click', () => open(l.id, true)); return el('li', null, b); };
+  const list = () => { const qv = $('lsQ').value.trim().toLowerCase();
+    if (qv) { const hit = flat.filter(l => (l.t + ' ' + l.sum + ' ' + l.body.map(b => b.h + ' ' + b.p.join(' ')).join(' ')).toLowerCase().includes(qv));
+      $('rm').replaceChildren(hit.length ? el('ul', {className: 'll'}, ...hit.map(item)) : el('p', {className: 'note', textContent: '찾는 내용이 든 강의가 없어요. 용어 사전도 검색해 보세요.'})); return; }
+    $('rm').replaceChildren(...LS.map(g => { const dn = g.lessons.filter(l => rm[l.id]).length, d = el('details', {className: 'stg', open: g.lessons.some(l => l.id === st.lesson)},
+      el('summary', null, g.t, el('span', {className: dn === g.lessons.length ? 'ok' : '', textContent: `${dn}/${g.lessons.length}`})), el('ul', {className: 'll'}, ...g.lessons.map(item))); return d; })); };
+  $('lsQ').oninput = list;
   const open = (id, scroll) => { st.lesson = id; save(); list(); lesson(flat.find(l => l.id === id), flat, open, () => { prog(); list(); }); if (scroll) $('lsRead').scrollIntoView({block: 'start'}); };
   if (!tot) { $('rm').replaceChildren(); $('lsRead').replaceChildren(el('p', {className: 'note', textContent: '강의 파일(lessons.js)을 찾지 못했어요. GitHub에 lessons.js도 함께 올렸는지 확인해 주세요.'})); }
   else { if (!flat.some(l => l.id === st.lesson)) st.lesson = (flat.find(l => !rm[l.id]) || flat[0]).id; open(st.lesson); }
