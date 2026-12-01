@@ -179,6 +179,18 @@ ul.ll small{display:block;color:var(--mute);font-size:13px}
 #lsRead .how ul{margin-top:6px}
 .qz{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px}
 .qz p{margin:0 0 8px}.qz .btn{text-align:left;white-space:normal;font-size:15px}
+.lab{border:1px solid var(--line);border-radius:8px;padding:12px;margin:8px 0 14px;background:#0f1319}
+.lab h4{margin:0 0 2px;font-size:15px}.lab .ctl{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px 14px;margin:8px 0}
+.lab .ctl label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:2px}.lab .ctl b{color:var(--ink)}
+.lab input[type=range]{width:100%;padding:0;border:0;background:none;accent-color:var(--acc);min-height:28px}
+.lab .lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-top:4px}.lab .lg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px}
+.lab .out{margin:8px 0 0;font-size:14px;color:#cfe0ff;max-width:none;width:100%}
+.lab svg{display:block;width:100%}
+.tts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 6px}.tts .btn{padding:6px 12px;font-size:14px;min-height:36px}.tts select{font-size:14px;padding:6px}
+.lv{display:inline-block;font-size:12px;border:1px solid var(--warn);color:var(--warn);border-radius:4px;padding:0 6px;margin-left:6px;vertical-align:middle;font-weight:400}
+.pb{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:0 0 10px}.pb p{margin:0 0 8px}.pb input{width:140px}.pb details{margin-top:6px;font-size:14px;color:#c3c9d2}
+.yt{position:relative;padding-top:56.25%;margin:8px 0 12px;border-radius:8px;overflow:hidden;max-width:720px}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#lsRead>.yt{width:100%}
 pre.fx{background:#0f1a2b;border:1px solid #23344f;border-radius:6px;padding:10px 12px;margin:4px 0 12px;font:15px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-x:auto;color:#cfe0ff;max-width:68ch}
 .btn:disabled{opacity:.55;cursor:default}
 .bk .row{margin-top:8px}.bk .btn{padding:6px 10px;font-size:14px;min-height:36px}
@@ -394,6 +406,8 @@ ul.dd li b.d{color:var(--warn);white-space:nowrap}
         <div id="rm"></div>
       </div>
       <div class="card c4" id="lsRead"></div>
+      <div class="card full"><h2>강의계획서 <span class="note" id="syT"></span></h2><p class="sub">전체 과정의 구성과 예상 학습 시간이에요. 강의 읽기, 연습문제, 실습을 합쳐 강의 시간의 세 배쯤을 잡으면 넉넉해요. "심화" 표시는 대학원 입문 수준이에요.</p><div class="scroll"><table><thead><tr><th>단계</th><th class="n">강의</th><th class="n">심화</th><th class="n">읽기 시간</th><th class="n">확인 문제</th><th class="n">연습문제</th><th class="n">완료</th></tr></thead><tbody id="syB"></tbody></table></div></div>
+      <div class="card full"><h2>그래프 실험실</h2><p class="sub">숫자를 직접 움직여 보며 공식이 뜻하는 바를 눈으로 확인하는 시각 자료예요. 관련 강의 안에도 같은 그래프가 들어 있어요.</p><select id="labSel" aria-label="실험 선택" style="align-self:flex-start;margin-bottom:10px"></select><div id="labBox"></div></div>
       <div class="card full" id="exam"><h2>종합 시험 <span class="note" id="exH"></span></h2><p class="sub">전체 강의의 확인 문제에서 10문제를 무작위로 뽑아요. 한 번 고르면 바꿀 수 없어요. 틀린 문제는 해당 강의로 바로 갈 수 있어요.</p><div id="exBody"></div></div>
       <div class="card">
         <h2>용어 사전</h2>
@@ -414,6 +428,7 @@ ul.dd li b.d{color:var(--warn);white-space:nowrap}
       </div>
       <div class="card"><h2>투자 일지</h2><p class="sub">산 이유, 실적을 보고 든 생각, 배운 것, 실수를 적어요. 나중에 복기할 때 가장 값진 자료가 돼요.</p><div id="sJr"></div></div>
       <div class="card full"><h2>공부 자료 바로가기</h2><div class="links" id="sLinks"></div></div>
+      <div class="card full"><h2>대학 공개 강의 (영상)</h2><p class="sub">대학이 무료로 공개한 정규 강의예요. 이 사이트의 강의로 뼈대를 잡고, 같은 주제를 교수의 강의 영상으로 한 번 더 들으면 가장 잘 남아요.</p><div class="links" id="sCourses"></div></div>
       <div class="card full"><h2>대학 교재 책장</h2><p class="sub">강의의 바탕이 된 주제를 대학에서 가르칠 때 널리 쓰는 교재예요. 강의로 뼈대를 잡은 뒤 관심 가는 분야를 골라 깊이 읽어 보세요. 아래 버튼을 누르면 관련 강의가 열려요.</p><div id="sTexts"></div></div>
       <div class="card full"><h2>책장</h2><p class="sub">강의를 읽은 뒤 더 깊이 들어갈 때 읽을 책이에요. 각 책이 무엇을 가르치는지와 이 사이트에서 이어서 할 일을 적었어요.</p><div id="sBooks"></div></div>
     </div>
@@ -422,6 +437,7 @@ ul.dd li b.d{color:var(--warn);white-space:nowrap}
 <script src="briefs.js"></script>
 <script src="lessons.js"></script>
 <script src="lessons2.js"></script>
+<script src="lessons3.js"></script>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 {
@@ -787,7 +803,87 @@ function journalBox(box, sym) {
 }
 
 /* ── 공부: 강의 읽기 화면 ── */
+/* ── 공부: 그래프 도구와 실험실 ── */
+function plot(box, S, o = {}) {
+  const NS = 'http://www.w3.org/2000/svg', W = Math.max(260, box.clientWidth || 560), H = o.h || 250, m = {l: 46, r: 14, t: 12, b: 34}, mk = o.marks || [];
+  const xs = S.flatMap(q => q.pts.map(p => p[0])).concat(mk.map(k => k.x)), ys = S.flatMap(q => q.pts.map(p => p[1])).concat(mk.map(k => k.y));
+  let x0 = o.x0 != null ? o.x0 : Math.min(...xs), x1 = o.x1 != null ? o.x1 : Math.max(...xs), y0 = o.y0 != null ? o.y0 : Math.min(...ys), y1 = o.y1 != null ? o.y1 : Math.max(...ys);
+  if (x1 === x0) x1 = x0 + 1; if (y1 === y0) y1 = y0 + 1; if (o.y1 == null) y1 += (y1 - y0) * .06; if (o.y0 == null && y0 !== 0) y0 -= (y1 - y0) * .04;
+  const X = x => m.l + (x - x0) / (x1 - x0) * (W - m.l - m.r), Y = y => H - m.b - (Math.min(y1, Math.max(y0, y)) - y0) / (y1 - y0) * (H - m.t - m.b);
+  const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', o.alt || '그래프');
+  const add = (t, a, txt) => { const e = document.createElementNS(NS, t); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
+  const fmt = (v, f) => f ? f(v) : (Math.abs(v) >= 100 ? Math.round(v) : +v.toFixed(1));
+  for (let i = 0; i <= 4; i++) { const yv = y0 + (y1 - y0) * i / 4, xv = x0 + (x1 - x0) * i / 4;
+    add('line', {x1: m.l, x2: W - m.r, y1: Y(yv), y2: Y(yv), stroke: '#232830'}); add('text', {x: m.l - 6, y: Y(yv) + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#9aa3b0'}, fmt(yv, o.yf));
+    add('text', {x: X(xv), y: H - m.b + 16, 'text-anchor': i === 0 ? 'start' : i === 4 ? 'end' : 'middle', 'font-size': 12, fill: '#9aa3b0'}, fmt(xv, o.xf)); }
+  if (o.xl) add('text', {x: (m.l + W - m.r) / 2, y: H - 3, 'text-anchor': 'middle', 'font-size': 12, fill: '#9aa3b0'}, o.xl);
+  S.forEach(q => { const a = {points: q.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' '), fill: 'none', stroke: q.c, 'stroke-width': 2.2, 'stroke-linejoin': 'round'}; if (q.dash) a['stroke-dasharray'] = '5 4'; add('polyline', a); });
+  mk.forEach(k => { add('circle', {cx: X(k.x), cy: Y(k.y), r: 5, fill: k.c || '#e0a53a', stroke: '#0b0d10', 'stroke-width': 2}); if (k.t) add('text', {x: Math.min(W - m.r - 4, X(k.x) + 8), y: Math.max(m.t + 12, Y(k.y) - 8), 'font-size': 12, fill: '#e6e9ee', 'text-anchor': X(k.x) > W * .7 ? 'end' : 'start'}, k.t); });
+  box.replaceChildren(svg, el('div', {className: 'lg'}, ...S.filter(q => q.name).map(q => el('span', null, el('i', {style: 'background:' + q.c}), q.name)), o.yl ? el('span', {textContent: '세로축: ' + o.yl}) : null));
+}
+const CB = '#4c8dff', CG = '#2bb673', CR = '#f0524f', CM = '#9aa3b0', rng = (a, b, st) => { const o = []; for (let x = a; x <= b + 1e-9; x += st) o.push(+x.toFixed(6)); return o; };
+const LABS = {
+  compound: {t: '복리: 넣은 돈과 불어난 돈', d: '매달 같은 금액을 넣을 때 시간이 지날수록 원금보다 수익이 차지하는 몫이 커지는 모습이에요.', ctl: [['c', '매달 넣는 돈 ($)', 100, 5000, 100, 1000], ['r', '연 수익률 (%)', 0, 20, 0.5, 10], ['n', '기간 (년)', 5, 40, 1, 20]],
+    draw(f, v, out) { const m = v.r / 1200, val = t => m ? v.c * ((1 + m) ** (t * 12) - 1) / m : v.c * t * 12, T = rng(0, v.n, 1);
+      plot(f, [{pts: T.map(t => [t, val(t)]), c: CB, name: '평가금액'}, {pts: T.map(t => [t, v.c * 12 * t]), c: CM, dash: 1, name: '넣은 돈'}], {xl: '년', y0: 0, yf: x => '$' + Math.round(x / 1000) + 'k'});
+      out.textContent = `${v.n}년 뒤 ${usd(val(v.n), 0)}. 넣은 돈은 ${usd(v.c * 12 * v.n, 0)}이고, 나머지 ${Math.round((1 - v.c * 12 * v.n / val(v.n)) * 100)}%가 수익이에요.`; }},
+  pv: {t: '할인: 먼 미래의 100달러는 지금 얼마인가', d: '할인율이 높을수록, 받는 시점이 멀수록 현재가치가 빠르게 줄어요. 성장주가 금리에 민감한 이유를 보여줘요.', ctl: [['r', '할인율 (%)', 0, 20, 0.5, 8]],
+    draw(f, v, out) { const T = rng(0, 30, 1), pv = (r, t) => 100 / (1 + r / 100) ** t;
+      plot(f, [{pts: T.map(t => [t, pv(3, t)]), c: CM, dash: 1, name: '3%'}, {pts: T.map(t => [t, pv(v.r, t)]), c: CB, name: v.r + '% (선택)'}, {pts: T.map(t => [t, pv(12, t)]), c: CR, dash: 1, name: '12%'}], {xl: '받는 시점 (년 뒤)', y0: 0, y1: 100, yl: '현재가치 ($)'});
+      out.textContent = `할인율 ${v.r}%일 때 5년 뒤 100달러는 지금 ${pv(v.r, 5).toFixed(1)}달러, 20년 뒤 100달러는 ${pv(v.r, 20).toFixed(1)}달러예요.`; }},
+  frontier: {t: '두 자산의 투자 기회선', d: '두 자산의 비중을 0%에서 100%까지 바꿀 때의 위험과 기대수익률이에요. 상관계수를 낮추면 곡선이 왼쪽으로 휘어 위험이 줄어요.', ctl: [['m1', 'A 기대수익률 (%)', 0, 30, 1, 12], ['s1', 'A 변동성 (%)', 5, 80, 1, 40], ['m2', 'B 기대수익률 (%)', 0, 30, 1, 8], ['s2', 'B 변동성 (%)', 5, 80, 1, 20], ['rho', '상관계수', -1, 1, 0.1, 0.2]],
+    draw(f, v, out) { const sd = w => Math.sqrt(Math.max(0, w * w * v.s1 ** 2 + (1 - w) ** 2 * v.s2 ** 2 + 2 * w * (1 - w) * v.rho * v.s1 * v.s2)), mu = w => w * v.m1 + (1 - w) * v.m2;
+      const den = v.s1 ** 2 + v.s2 ** 2 - 2 * v.rho * v.s1 * v.s2, ws = Math.min(1, Math.max(0, den ? (v.s2 ** 2 - v.rho * v.s1 * v.s2) / den : .5));
+      plot(f, [{pts: rng(0, 1, .02).map(w => [sd(w), mu(w)]), c: CB, name: 'A와 B의 조합'}], {xl: '위험 (변동성 %)', yl: '기대수익률 (%)', x0: 0, marks: [{x: v.s1, y: v.m1, t: 'A 100%', c: CR}, {x: v.s2, y: v.m2, t: 'B 100%', c: CG}, {x: sd(ws), y: mu(ws), t: '최소분산'}]});
+      out.textContent = `위험이 가장 작은 조합은 A ${Math.round(ws * 100)}%, B ${Math.round((1 - ws) * 100)}%예요. 이때 변동성 ${sd(ws).toFixed(1)}%, 기대수익률 ${mu(ws).toFixed(1)}%.`; }},
+  nstocks: {t: '종목 수와 분산 효과의 한계', d: '종목을 늘리면 위험이 줄지만, 종목들이 함께 움직이는 정도(평균 상관계수)가 정하는 바닥 아래로는 내려가지 않아요.', ctl: [['s', '종목 하나의 변동성 (%)', 10, 80, 1, 40], ['rho', '종목 간 평균 상관계수', 0, 1, 0.05, 0.3]],
+    draw(f, v, out) { const sd = n => v.s * Math.sqrt(1 / n + (1 - 1 / n) * v.rho), N = rng(1, 40, 1), fl = v.s * Math.sqrt(v.rho);
+      plot(f, [{pts: N.map(n => [n, sd(n)]), c: CB, name: '포트폴리오 변동성'}, {pts: [[1, fl], [40, fl]], c: CR, dash: 1, name: '없앨 수 없는 위험 (바닥)'}], {xl: '종목 수 (동일 비중)', y0: 0, yl: '변동성 (%)'});
+      out.textContent = `1종목 ${v.s}% → 5종목 ${sd(5).toFixed(1)}% → 20종목 ${sd(20).toFixed(1)}%. 바닥은 ${fl.toFixed(1)}%예요. 상관계수가 높은 종목끼리는 수를 늘려도 효과가 작아요.`; }},
+  sml: {t: '증권시장선: 베타와 요구수익률', d: 'CAPM이 말하는 베타와 기대수익률의 관계예요. 선 위에 있으면 위험에 맞는 수익률, 선보다 위면 알파가 있다는 뜻이에요.', ctl: [['rf', '무위험 수익률 (%)', 0, 8, 0.25, 4], ['mrp', '시장 위험 프리미엄 (%)', 2, 9, 0.25, 5], ['b', '베타', 0, 2.5, 0.1, 1.5]],
+    draw(f, v, out) { const er = b => v.rf + b * v.mrp;
+      plot(f, [{pts: [[0, er(0)], [2.5, er(2.5)]], c: CB, name: '증권시장선'}], {xl: '베타', yl: '기대수익률 (%)', x0: 0, x1: 2.5, y0: 0, marks: [{x: 1, y: er(1), t: '시장 (베타 1)', c: CG}, {x: v.b, y: er(v.b), t: `베타 ${v.b}`}]});
+      out.textContent = `베타 ${v.b}인 주식의 요구수익률은 ${v.rf} + ${v.b} × ${v.mrp} = ${er(v.b).toFixed(1)}%예요. 이 숫자가 그 주식의 미래 이익을 할인하는 비율이에요.`; }},
+  dcf: {t: 'DCF 민감도 표', d: '올해 잉여현금흐름 100이 5년간 성장한 뒤 영구 성장률로 이어진다고 볼 때의 기업가치예요. 할인율과 영구 성장률 1%포인트가 가치를 얼마나 바꾸는지 표로 봐요.', ctl: [['g', '5년간 성장률 (%)', 0, 50, 1, 20], ['r', '할인율 (%)', 6, 15, 0.5, 10], ['gt', '영구 성장률 (%)', 0, 5, 0.5, 3]],
+    draw(f, v, out) { const val = (r, gt) => { r /= 100; gt /= 100; if (r <= gt) return null; let c = 100, pv = 0; for (let t = 1; t <= 5; t++) { c *= 1 + v.g / 100; pv += c / (1 + r) ** t; } const tv = c * (1 + gt) / (r - gt) / (1 + r) ** 5; return {v: pv + tv, sh: tv / (pv + tv)}; };
+      const R = [v.r - 1, v.r, v.r + 1], G = [v.gt - 1, v.gt, v.gt + 1].filter(x => x >= 0), base = val(v.r, v.gt);
+      f.replaceChildren(el('div', {className: 'scroll'}, el('table', null, el('thead', null, el('tr', null, el('th', {textContent: '할인율 ＼ 영구 성장률'}), ...G.map(g => el('th', {className: 'n', textContent: g + '%'})))),
+        el('tbody', null, ...R.map(r => el('tr', null, el('td', null, el('b', {textContent: r + '%'})), ...G.map(g => { const x = val(r, g), d = x && base ? (x.v / base.v - 1) * 100 : 0; return el('td', {className: 'n ' + (r === v.r && g === v.gt ? '' : cls(d)), textContent: x ? Math.round(x.v).toLocaleString() + (r === v.r && g === v.gt ? ' (기준)' : ` (${pct(d, 0)})`) : '–'}); })))))));
+      out.textContent = base ? `기준 가치 ${Math.round(base.v).toLocaleString()} 가운데 ${Math.round(base.sh * 100)}%가 6년째 이후(잔존가치)에서 나와요.` : '할인율은 영구 성장률보다 커야 해요.'; }},
+  duration: {t: '금리와 가격: 만기가 길수록 크게 움직인다', d: '만기에 100을 주는 무이표채의 가격이에요. 같은 금리 변화에 만기가 긴 채권이 훨씬 크게 움직여요. 고성장주는 이 가운데 가장 긴 선처럼 움직여요.', ctl: [['y', '지금 금리 (%)', 0.5, 10, 0.25, 4]],
+    draw(f, v, out) { const P = (y, T) => 100 / (1 + y / 100) ** T, Yv = rng(0, 10, .25), ch = T => (P(v.y + 1, T) / P(v.y, T) - 1) * 100;
+      plot(f, [[2, CG, '2년'], [10, CB, '10년'], [30, CR, '30년']].map(([T, c, n]) => ({pts: Yv.map(y => [y, P(y, T)]), c, name: n + ' 만기'})), {xl: '금리 (%)', yl: '가격', y0: 0, y1: 100, marks: [2, 10, 30].map(T => ({x: v.y, y: P(v.y, T)}))});
+      out.textContent = `금리가 ${v.y}%에서 1%포인트 오르면: 2년물 ${ch(2).toFixed(1)}%, 10년물 ${ch(10).toFixed(1)}%, 30년물 ${ch(30).toFixed(1)}%.`; }},
+  scurve: {t: '기술 채택 S곡선과 성장률', d: '새 기술을 쓰는 비율(파란 선)은 S자로 늘어요. 전년 대비 성장률(빨간 선)은 채택률이 아직 낮을 때 가장 높고, 절반에 이르기 훨씬 전부터 떨어지기 시작해요.', ctl: [['k', '확산 속도', 0.2, 1.2, 0.05, 0.5], ['mid', '절반에 이르는 해', 4, 16, 1, 10]],
+    draw(f, v, out) { const A = t => 100 / (1 + Math.exp(-v.k * (t - v.mid))), T = rng(0, 20, .5), gr = t => Math.min(100, (A(t) / A(t - 1) - 1) * 100);
+      plot(f, [{pts: T.map(t => [t, A(t)]), c: CB, name: '채택률 (%)'}, {pts: T.filter(t => t >= 1).map(t => [t, gr(t)]), c: CR, dash: 1, name: '전년 대비 성장률 (%, 100 이상은 100으로 표시)'}], {xl: '년', y0: 0, y1: 100, marks: [{x: v.mid, y: 50, t: '채택률 50%'}]});
+      out.textContent = `채택률이 50%가 되는 ${v.mid}년째의 성장률은 이미 ${gr(v.mid).toFixed(0)}%로 내려와 있어요. 성장률이 꺾이는 것은 기술이 실패해서가 아니라 퍼졌기 때문이에요.`; }},
+  drag: {t: '변동성 끌림: 평균과 실제의 차이', d: '산술평균 수익률로 그린 선과, 변동성 끌림을 반영한 복리 성장의 기대 경로예요. 변동성을 키우면 평균은 그대로인데 실제 성장 경로가 내려앉아요.', ctl: [['mu', '산술평균 수익률 (%)', 0, 30, 1, 15], ['sg', '변동성 (%)', 0, 90, 5, 60]],
+    draw(f, v, out) { const g = v.mu / 100 - (v.sg / 100) ** 2 / 2, T = rng(0, 20, 1);
+      plot(f, [{pts: T.map(t => [t, Math.exp(v.mu / 100 * t)]), c: CM, dash: 1, name: '평균 수익률대로 자랄 때'}, {pts: T.map(t => [t, Math.exp(g * t)]), c: g >= 0 ? CB : CR, name: '변동성 끌림 반영 (중앙값 경로)'}], {xl: '년', y0: 0, yl: '재산 (처음 = 1)'});
+      out.textContent = `근사 복리 성장률 = ${v.mu} − ${v.sg}² ÷ 200 = ${(g * 100).toFixed(1)}%.` + (g < 0 && v.mu > 0 ? ' 평균 수익률이 플러스인데도 장기적으로는 줄어드는 경로예요.' : ''); }},
+  kelly: {t: '켈리 기준: 얼마나 걸어야 하나', d: '유리한 내기라도 베팅 비율에 따라 장기 성장률이 달라져요. 꼭대기가 켈리 최적 비율이고, 그보다 많이 걸면 성장률이 떨어져 결국 음수가 돼요.', ctl: [['p', '이길 확률 (%)', 35, 90, 1, 60], ['b', '이겼을 때 배수 (건 돈의 몇 배를 버나)', 0.5, 5, 0.1, 1]],
+    draw(f, v, out) { const p = v.p / 100, q = 1 - p, g = x => (p * Math.log(1 + v.b * x) + q * Math.log(1 - x)) * 100, fs = p - q / v.b, F = rng(0, .98, .01);
+      if (fs <= 0) { f.replaceChildren(); out.textContent = '기대값이 0 이하인 내기예요. 켈리 기준의 답은 "걸지 않는다"예요.'; return; }
+      plot(f, [{pts: F.map(x => [x * 100, g(x)]), c: CB, name: '한 번 걸 때마다의 기대 성장률 (%)'}, {pts: [[0, 0], [98, 0]], c: CM, dash: 1}], {xl: '재산 가운데 거는 비율 (%)', y0: Math.min(-g(fs), -2), y1: g(fs) * 1.25, marks: [{x: fs * 100, y: g(fs), t: `켈리 ${Math.round(fs * 100)}%`}]});
+      out.textContent = `최적 비율 ${Math.round(fs * 100)}%, 이때 성장률 ${g(fs).toFixed(2)}%. 실전에서는 확률을 정확히 알 수 없으니 절반(${Math.round(fs * 50)}%) 이하로 써요.`; }},
+  recover: {t: '손실과 회복의 비대칭', d: '잃은 비율(가로)과 본전을 되찾는 데 필요한 상승률(세로)이에요. 손실이 커질수록 필요한 상승률이 가파르게 늘어요.', ctl: [['l', '하락률 (%)', 5, 90, 5, 50]],
+    draw(f, v, out) { const need = l => l / (100 - l) * 100;
+      plot(f, [{pts: rng(0, 90, 1).map(l => [l, need(l)]), c: CR, name: '필요한 상승률 (%)'}, {pts: [[0, 0], [90, 90]], c: CM, dash: 1, name: '같은 비율이면 되는 경우(실제로는 아님)'}], {xl: '하락률 (%)', y0: 0, y1: 400, marks: [{x: v.l, y: need(v.l), t: `−${v.l}% → +${need(v.l).toFixed(0)}%`}]});
+      out.textContent = `${v.l}% 잃으면 본전까지 ${need(v.l).toFixed(0)}% 올라야 해요.`; }}
+};
+function lab(box, id) {
+  const D = LABS[id]; if (!D) return; const v = {}, fig = el('div'), out = el('p', {className: 'out'}); out.setAttribute('aria-live', 'polite');
+  const ctl = el('div', {className: 'ctl'}, ...D.ctl.map(([k, lb, mn, mx, stp, df]) => { v[k] = df; const val = el('b', {textContent: df}), i = el('input', {type: 'range', min: mn, max: mx, step: stp, value: df});
+    i.addEventListener('input', () => { v[k] = +i.value; val.textContent = +i.value; D.draw(fig, v, out); }); return el('label', null, el('span', null, lb + ' ', val), i); }));
+  box.className = 'lab'; box.replaceChildren(el('h4', {textContent: D.t}), el('p', {className: 'note', style: 'margin:0', textContent: D.d}), ctl, fig, out); D.draw(fig, v, out);
+}
+
+/* ── 공부: 강의 읽기 화면 ── */
+let ttsOn = false;
+function stopTts() { try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {} ttsOn = false; }
 function lesson(L, flat, open, changed) {
+  stopTts();
   const i = flat.indexOf(L), ul = a => el('ul', null, ...a.map(t => el('li', {textContent: t}))), sec = (t, ...k) => [el('h3', {textContent: t}), ...k];
   const done = el('input', {type: 'checkbox', checked: !!rm[L.id]}); done.addEventListener('change', () => { rm[L.id] = done.checked; store.set('cr.rm', rm); changed(); });
   const ok = new Set();
@@ -799,17 +895,45 @@ function lesson(L, flat, open, changed) {
       if (right) { ok.add(qi); if (ok.size === L.quiz.length && !rm[L.id]) { rm[L.id] = true; store.set('cr.rm', rm); done.checked = true; changed(); toast('문제를 다 맞혔어요. 이 강의를 완료로 표시했어요.'); } } }); return b; });
     return el('div', {className: 'qz'}, el('p', null, el('b', {textContent: `문제 ${qi + 1}. `}), Q.q), el('div', {className: 'row'}, ...opts), fb);
   });
+  const PD = store.get('cr.pb', {});
+  const probs = (L.prob || []).map((P, pi) => {
+    const key = L.id + ':' + pi, inp = el('input', {type: 'number', step: 'any', inputMode: 'decimal', placeholder: '답' + (P.unit ? ` (${P.unit})` : '')}); inp.setAttribute('aria-label', `연습문제 ${pi + 1} 답`);
+    const fb = el('span', {className: 'note', textContent: PD[key] ? '전에 맞힌 문제예요.' : ''}); fb.setAttribute('aria-live', 'polite');
+    const chk = el('button', {type: 'button', className: 'btn g', textContent: '채점'}), go = () => { if (inp.value === '') return; const right = Math.abs(+inp.value - P.ans) <= P.tol;
+      fb.textContent = right ? '정답이에요.' : '아니에요. 식을 다시 세워 보고, 막히면 풀이를 펼쳐 보세요.'; fb.style.color = right ? 'var(--up)' : 'var(--warn)'; if (right) { PD[key] = 1; store.set('cr.pb', PD); } };
+    chk.addEventListener('click', go); inp.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+    return el('div', {className: 'pb'}, el('p', null, el('b', {textContent: `연습 ${pi + 1}. `}), P.q), el('div', {className: 'row'}, inp, chk, fb), el('details', null, el('summary', {textContent: '풀이 보기'}), el('p', {style: 'margin:6px 0 0', textContent: `${P.sol} (답: ${P.ans}${P.unit || ''})`})));
+  });
+  const play = el('button', {type: 'button', className: 'btn g', textContent: '▶ 강의 읽어주기'}), rate = el('select', null, ...[['0.9', '느리게'], ['1', '보통'], ['1.2', '빠르게'], ['1.5', '아주 빠르게']].map(([val, t]) => el('option', {value: val, textContent: t, selected: val === '1'}))); rate.setAttribute('aria-label', '읽는 속도');
+  play.addEventListener('click', () => {
+    const sy = window.speechSynthesis; if (!sy || !window.SpeechSynthesisUtterance) { toast('이 브라우저는 읽어주기를 지원하지 않아요.'); return; }
+    if (ttsOn) { stopTts(); play.textContent = '▶ 강의 읽어주기'; return; }
+    const parts = [L.t, L.sum, ...L.body.flatMap(b => [b.h, ...b.p]), ...(L.ex ? ['실제 예시. ' + L.ex.t, ...L.ex.p] : [])]; sy.cancel(); ttsOn = true; play.textContent = '■ 읽기 멈춤';
+    parts.forEach((t, k) => { const u = new SpeechSynthesisUtterance(t); u.lang = 'ko-KR'; u.rate = +rate.value; if (k === parts.length - 1) u.onend = () => { ttsOn = false; play.textContent = '▶ 강의 읽어주기'; }; sy.speak(u); });
+  });
+  const vq = encodeURIComponent(L.vq || L.t + ' 강의'), note = el('textarea', {value: store.get('cr.note.' + L.id, ''), placeholder: '이 강의에서 배운 것을 내 말로 정리해 보세요. 설명할 수 있어야 아는 것이에요. 자동 저장돼요.'}); note.setAttribute('aria-label', '내 필기');
+  note.addEventListener('input', () => store.set('cr.note.' + L.id, note.value));
+  const labBoxes = (L.lab || []).filter(id => LABS[id]).map(id => [id, el('div')]);
   const nav = (t, j) => { const b = el('button', {type: 'button', className: 'btn g', textContent: t}); b.addEventListener('click', () => open(flat[j].id, true)); return b; };
   $('lsRead').replaceChildren(...[
-    el('h2', null, L.t, el('span', {className: 'note', textContent: `${i + 1} / ${flat.length} · 읽는 데 약 ${L.min}분`})), el('p', {className: 'one', textContent: L.sum}),
-    ...L.body.flatMap(s => [el('h3', {textContent: s.h}), ...s.p.map(t => el('p', {className: 'bp', textContent: t})), s.f ? el('pre', {className: 'fx', textContent: s.f.join('\n')}) : null]),
+    el('h2', null, el('span', null, L.t, L.lv ? el('span', {className: 'lv', textContent: L.lv}) : null), el('span', {className: 'note', textContent: `${i + 1} / ${flat.length} · 읽는 데 약 ${L.min}분`})),
+    el('div', {className: 'tts'}, play, rate, el('a', {className: 'btn g', href: 'https://www.youtube.com/results?search_query=' + vq, target: '_blank', rel: 'noopener', textContent: '관련 영상 찾기 (YouTube)'})),
+    el('p', {className: 'one', textContent: L.sum}),
+    ...L.body.flatMap(b => [el('h3', {textContent: b.h}), ...b.p.map(t => el('p', {className: 'bp', textContent: t})), b.f ? el('pre', {className: 'fx', textContent: b.f.join('\n')}) : null]),
+    ...(labBoxes.length ? sec('그래프로 확인하기', ...labBoxes.map(x => x[1])) : []),
+    L.yt ? el('h3', {textContent: '영상 자료'}) : null, L.yt ? el('div', {className: 'yt'}, el('iframe', {src: 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(L.yt), title: '영상 자료', loading: 'lazy', allow: 'accelerometer; encrypted-media; picture-in-picture; fullscreen', allowFullscreen: true})) : null,
     L.ex ? el('div', {className: 'how', style: 'margin-top:16px'}, el('b', {textContent: '실제 예시 · ' + L.ex.t}), ul(L.ex.p)) : null,
     ...(L.mistakes ? sec('흔한 실수', ul(L.mistakes)) : []),
     ...(L.todo ? sec('실습', el('p', {className: 'bp', textContent: L.todo.t}), L.todo.go && L.todo.go !== 'study' ? el('a', {className: 'btn', href: '#' + L.todo.go, textContent: L.todo.label || '해 보러 가기'}) : null) : []),
+    ...(probs.length ? sec('연습문제 (계산)', ...probs) : []),
+    ...sec('확인 문제', ...quiz),
+    ...(L.papers ? sec('원전 논문', el('p', {className: 'note', style: 'margin:0 0 4px', textContent: '이 개념을 처음 제시했거나 검증한 연구예요. 제목으로 검색하면 초록을 읽을 수 있어요.'}), ul(L.papers)) : []),
     ...(L.ref ? sec('교재에서 더 읽기', ul(L.ref)) : []),
-    ...sec('확인 문제', ...quiz), el('label', {className: 'done'}, done, '이 강의를 끝냈어요'),
+    ...sec('내 필기', note),
+    el('label', {className: 'done'}, done, '이 강의를 끝냈어요'),
     el('div', {className: 'row', style: 'margin-top:12px'}, i > 0 ? nav('← 이전 강의', i - 1) : null, i < flat.length - 1 ? nav('다음 강의 →', i + 1) : null)
   ].filter(Boolean));
+  labBoxes.forEach(([id, box]) => lab(box, id));
 }
 
 /* ── 공부: 종합 시험 ── */
@@ -839,13 +963,21 @@ function vStudy() {
   const LS = window.LESSONS || [], flat = LS.flatMap(g => g.lessons), tot = flat.length;
   const prog = () => { const d = flat.filter(l => rm[l.id]).length; $('rmP').textContent = `${d} / ${tot} 완료`; $('rmBar').style.width = (tot ? d / tot * 100 : 0) + '%'; };
   const list = () => $('rm').replaceChildren(...LS.map(g => el('div', {className: 'stage'}, el('h3', {textContent: g.t, style: 'margin:0 0 4px'}), el('ul', {className: 'll'}, ...g.lessons.map(l => {
-    const b = el('button', {type: 'button'}, el('span', {className: 'ck', textContent: rm[l.id] ? '✓' : '·'}), el('span', null, l.t, el('small', {textContent: `${l.min}분 · 문제 ${l.quiz.length}개`})));
+    const b = el('button', {type: 'button'}, el('span', {className: 'ck', textContent: rm[l.id] ? '✓' : '·'}), el('span', null, l.t, l.lv ? el('span', {className: 'lv', textContent: l.lv}) : null, el('small', {textContent: `${l.min}분 · 문제 ${l.quiz.length + (l.prob || []).length}개`})));
     b.setAttribute('aria-current', l.id === st.lesson); b.addEventListener('click', () => open(l.id, true)); return el('li', null, b); })))));
   const open = (id, scroll) => { st.lesson = id; save(); list(); lesson(flat.find(l => l.id === id), flat, open, () => { prog(); list(); }); if (scroll) $('lsRead').scrollIntoView({block: 'start'}); };
   if (!tot) { $('rm').replaceChildren(); $('lsRead').replaceChildren(el('p', {className: 'note', textContent: '강의 파일(lessons.js)을 찾지 못했어요. GitHub에 lessons.js도 함께 올렸는지 확인해 주세요.'})); }
   else { if (!flat.some(l => l.id === st.lesson)) st.lesson = (flat.find(l => !rm[l.id]) || flat[0]).id; open(st.lesson); }
   prog();
   exam(flat, open);
+  const PD = store.get('cr.pb', {});
+  $('syB').replaceChildren(...LS.map(g => { const q = g.lessons.reduce((a, l) => a + l.quiz.length, 0), pr = g.lessons.reduce((a, l) => a + (l.prob || []).length, 0), mn = g.lessons.reduce((a, l) => a + l.min, 0), dn = g.lessons.filter(l => rm[l.id]).length;
+    return el('tr', null, el('td', {textContent: g.t}), el('td', {className: 'n', textContent: g.lessons.length}), el('td', {className: 'n', textContent: g.lessons.filter(l => l.lv).length || '–'}), el('td', {className: 'n', textContent: mn + '분'}), el('td', {className: 'n', textContent: q}), el('td', {className: 'n', textContent: pr || '–'}), el('td', {className: 'n ' + (dn === g.lessons.length ? 'up' : ''), textContent: `${dn}/${g.lessons.length}`})); }));
+  const tm = flat.reduce((a, l) => a + l.min, 0), tp = flat.reduce((a, l) => a + (l.prob || []).length, 0);
+  $('syT').textContent = `강의 ${tot}개 · 읽기 ${Math.round(tm / 60 * 10) / 10}시간 · 확인 문제 ${flat.reduce((a, l) => a + l.quiz.length, 0)}개 · 연습문제 ${tp}개 (맞힌 것 ${Object.keys(PD).length}개)`;
+  const sel = $('labSel'); if (!sel.options.length) { sel.replaceChildren(...Object.entries(LABS).map(([k, d]) => el('option', {value: k, textContent: d.t}))); sel.addEventListener('change', () => lab($('labBox'), sel.value)); }
+  lab($('labBox'), sel.value || 'compound');
+  linkCards('sCourses', (window.COURSES || []).map(([t, who, d, u]) => [t, who + ' — ' + d, u]));
   $('sTexts').replaceChildren(...(window.TEXTS || []).map(([t, tag, d, ids]) => el('div', {className: 'bk'}, el('b', {textContent: t}), el('small', {textContent: tag}), el('p', {textContent: d}),
     el('div', {className: 'row'}, ...(ids || []).map(id => flat.find(l => l.id === id)).filter(Boolean).map(l => { const b = el('button', {type: 'button', className: 'btn g', textContent: l.t}); b.addEventListener('click', () => open(l.id, true)); return b; })))));
   $('sBooks').replaceChildren(...(window.BOOKS || []).map(([t, tag, d]) => el('div', {className: 'bk'}, el('b', {textContent: t}), el('small', {textContent: tag}), el('p', {textContent: d}))));
@@ -895,7 +1027,7 @@ function clock() {
 }
 function route() {
   const h = location.hash.slice(1); view = VIEWS.includes(h) ? h : 'home';
-  VIEWS.forEach(v => $('v-' + v).hidden = v !== view);
+  stopTts(); VIEWS.forEach(v => $('v-' + v).hidden = v !== view);
   document.querySelectorAll('#nav a').forEach(a => a.getAttribute('href') === '#' + view ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   $('lay').style.display = view === 'chart' ? '' : 'none';
   const symV = SYMVIEWS.includes(view), side = symV ? st.sideSym !== false : st.sideOther === true;
